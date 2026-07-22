@@ -323,8 +323,9 @@ footer p{font-family:var(--mono);font-size:11px;color:var(--muted)}
     <div class="speech-bubble">I design scalable cloud-native ETL &amp; data platforms that ship</div>
     <div class="hero-ring">
       <div class="hero-avatar">
-        <img src="https://avatars.githubusercontent.com/u/215844092?v=4" alt="Pavithra Sankar"
-          onerror="this.style.display='none';this.nextElementSibling.style.display='block'"/>
+        <!-- Profile avatar: profile.png in the same folder as index.html -->
+        <img src="profile.png" alt="Pavithra Sankar"
+          onerror="this.onerror=null;this.src='https://avatars.githubusercontent.com/u/215844092?v=4'"/>
         <span class="initials" style="display:none">PS</span>
       </div>
     </div>
@@ -547,7 +548,7 @@ footer p{font-family:var(--mono);font-size:11px;color:var(--muted)}
 <section id="projects">
   <div class="section-label">/05 — PROJECTS</div>
   <h2 class="section-title fade-up">Things I've built</h2>
-  <p class="section-sub fade-up">Enterprise platforms spanning federated learning backends and large-scale ETL modernization on AWS.</p>
+  <p class="section-sub fade-up">Enterprise work across federated learning, ETL modernization, multi-cloud cost intelligence, and QuickSight BI for industry clients.</p>
   <div class="projects-grid fade-up">
 
     <article class="project-card">
@@ -580,7 +581,7 @@ footer p{font-family:var(--mono);font-size:11px;color:var(--muted)}
         <div class="proj-icon">🌐</div>
         <span class="proj-arrow">↗</span>
       </div>
-      <div class="proj-title">Globe Data Platform Modernization</div>
+      <div class="proj-title">Data Platform Modernization</div>
       <div class="proj-desc">Migrated Apache NiFi ETL from 1.28 to 2.5 and validated production workflows on Amazon EKS with Kubernetes-native deployment.</div>
       <ul class="proj-list">
         <li>Refactored pipelines for NiFi 2.5; Parameter Contexts, Controller Services, Process Groups</li>
@@ -595,6 +596,52 @@ footer p{font-family:var(--mono);font-size:11px;color:var(--muted)}
         <span class="proj-tag">PostgreSQL</span>
         <span class="proj-tag">Jenkins</span>
         <span class="proj-tag">AWS</span>
+      </div>
+    </article>
+
+    <article class="project-card">
+      <div class="proj-header">
+        <div class="proj-icon">💰</div>
+        <span class="proj-arrow">↗</span>
+      </div>
+      <div class="proj-title">CostDemaze Platform</div>
+      <div class="proj-desc">Multi-cloud cost visibility platform with application-wise cost segregation, service-level utilisation detection, and actionable recommendations to reduce cloud spend.</div>
+      <ul class="proj-list">
+        <li>Unified multi-cloud cost visibility across accounts and environments</li>
+        <li>Application-wise cost segregation for clear ownership and chargeback views</li>
+        <li>Service-level utilisation detection with recommendations to reduce cloud cost</li>
+      </ul>
+      <div class="proj-tags">
+        <span class="proj-tag">AWS</span>
+        <span class="proj-tag">Python</span>
+        <span class="proj-tag">Cost Analytics</span>
+        <span class="proj-tag">Multi-Cloud</span>
+        <span class="proj-tag">Lambda</span>
+        <span class="proj-tag">DynamoDB</span>
+        <span class="proj-tag">FinOps</span>
+      </div>
+    </article>
+
+    <article class="project-card">
+      <div class="proj-header">
+        <div class="proj-icon">📈</div>
+        <span class="proj-arrow">↗</span>
+      </div>
+      <div class="proj-title">QuickSight Dashboards &amp; ETL Pipelines</div>
+      <div class="proj-desc">Built automated data ETL pipelines with cleansing and transformation flows that refresh Amazon QuickSight dashboards for industry clients across healthcare, retail, and logistics.</div>
+      <ul class="proj-list">
+        <li>Designed ETL pipelines to cleanse, validate, and prepare datasets for analytics</li>
+        <li>Automated end-to-end ETL flows to keep QuickSight dashboards continuously updated</li>
+        <li>Delivered industry-specific BI views for healthcare, retail, and logistics clients</li>
+      </ul>
+      <div class="proj-tags">
+        <span class="proj-tag">Amazon QuickSight</span>
+        <span class="proj-tag">ETL</span>
+        <span class="proj-tag">Data Cleansing</span>
+        <span class="proj-tag">Python</span>
+        <span class="proj-tag">AWS</span>
+        <span class="proj-tag">BI</span>
+        <span class="proj-tag">Analytics</span>
       </div>
     </article>
 

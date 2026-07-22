@@ -3,232 +3,437 @@
 <head>
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1"/>
-<meta name="description" content="Pavithra Sankar — Senior Data Engineer at 1Cloudhub. AWS, Spark, Python, GenAI, FastAPI."/>
-<title>Pavithra Sankar — Senior Data Engineer</title>
+<meta name="description" content="Pavithra Sankar — Senior Data Engineer L3 at 1CloudHub. AWS Certified Data Engineer & Data Analytics. ETL, PySpark, Apache NiFi, Python, PostgreSQL."/>
+<title>Pavithra Sankar — Senior Data Engineer L3</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"/>
 <style>
 :root{
-  --bg:#07090D;
-  --bg2:#0D1117;
-  --bg3:#161B24;
-  --accent:#7C5CFC;
-  --accent2:#A78BFA;
-  --text:#EDEAF8;
-  --muted:#7E8299;
-  --border:rgba(124,92,252,0.18);
-  --border2:rgba(255,255,255,0.07);
+  --bg:#05020e;
+  --bg2:#0c0818;
+  --bg3:#151025;
+  --purple:#a855f7;
+  --pink:#ec4899;
+  --gold:#f5c542;
+  --text:#f4f0ff;
+  --muted:#9b93b5;
+  --border:rgba(168,85,247,0.28);
+  --border2:rgba(255,255,255,0.08);
+  --sans:'Outfit',sans-serif;
   --mono:'JetBrains Mono',monospace;
-  --sans:'Inter',sans-serif;
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
-body{background:var(--bg);color:var(--text);font-family:var(--sans);font-size:15px;line-height:1.7;-webkit-font-smoothing:antialiased}
+body{
+  background:var(--bg);color:var(--text);font-family:var(--sans);
+  font-size:15px;line-height:1.7;-webkit-font-smoothing:antialiased;overflow-x:hidden;
+}
+.bg-glow{
+  position:fixed;inset:0;pointer-events:none;z-index:0;
+  background:
+    radial-gradient(ellipse 70% 50% at 50% -10%,rgba(168,85,247,0.28),transparent 55%),
+    radial-gradient(ellipse 40% 35% at 85% 40%,rgba(236,72,153,0.12),transparent 50%),
+    radial-gradient(ellipse 35% 30% at 10% 70%,rgba(124,58,237,0.15),transparent 50%);
+}
+.bg-grid{
+  position:fixed;inset:0;pointer-events:none;z-index:0;
+  background-image:
+    linear-gradient(rgba(168,85,247,0.06) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(168,85,247,0.06) 1px,transparent 1px);
+  background-size:64px 64px;
+  mask-image:radial-gradient(ellipse 80% 70% at 50% 30%,black,transparent);
+}
+.grad-text{
+  background:linear-gradient(90deg,#c084fc,#f472b6,#fb7185);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
 
 /* NAV */
-nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;align-items:center;justify-content:space-between;padding:16px 48px;border-bottom:1px solid var(--border2);background:rgba(7,9,13,0.88);backdrop-filter:blur(14px)}
-.nav-logo{font-family:var(--mono);font-size:13px;color:var(--accent2);letter-spacing:.08em}
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:100;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:18px 48px;background:rgba(5,2,14,0.72);
+  backdrop-filter:blur(16px);border-bottom:1px solid var(--border2);
+}
+.nav-logo{font-size:15px;font-weight:600;color:#fff;text-decoration:none}
+.nav-logo span{color:var(--gold)}
 .nav-links{display:flex;gap:28px}
-.nav-links a{font-size:13px;color:var(--muted);text-decoration:none;letter-spacing:.03em;transition:color .2s}
-.nav-links a:hover{color:var(--text)}
-.nav-cta{font-family:var(--mono);font-size:12px;padding:7px 16px;border:1px solid var(--accent);color:var(--accent2);border-radius:4px;text-decoration:none;transition:all .2s;letter-spacing:.04em}
-.nav-cta:hover{background:var(--accent);color:#fff}
+.nav-links a{font-size:13px;color:rgba(255,255,255,0.78);text-decoration:none;transition:color .2s}
+.nav-links a:hover{color:#fff}
+.nav-cta{
+  font-size:12px;font-weight:600;letter-spacing:.08em;
+  padding:10px 22px;border-radius:999px;text-decoration:none;color:#fff;
+  border:1.5px solid transparent;
+  background-image:linear-gradient(var(--bg),var(--bg)),linear-gradient(90deg,#a855f7,#ec4899);
+  background-origin:border-box;background-clip:padding-box,border-box;
+  box-shadow:0 0 20px rgba(168,85,247,0.25);transition:box-shadow .25s,transform .2s;
+}
+.nav-cta:hover{box-shadow:0 0 28px rgba(236,72,153,0.4);transform:translateY(-1px)}
 
 /* HERO */
-.hero{min-height:100vh;display:flex;flex-direction:column;justify-content:center;padding:130px 48px 80px;max-width:1100px;margin:0 auto}
-.hero-eyebrow{font-family:var(--mono);font-size:11px;color:var(--accent);letter-spacing:.14em;text-transform:uppercase;margin-bottom:22px;display:flex;align-items:center;gap:10px}
-.hero-eyebrow::before{content:'';display:inline-block;width:28px;height:1px;background:var(--accent)}
-.hero h1{font-size:clamp(42px,6.5vw,80px);font-weight:600;line-height:1.06;letter-spacing:-.035em;margin-bottom:14px}
-.hero h1 span{color:var(--accent2)}
-.terminal-line{font-family:var(--mono);font-size:clamp(12px,1.5vw,15px);color:var(--muted);margin-bottom:36px;min-height:24px}
-.cursor{display:inline-block;width:2px;height:.9em;background:var(--accent);vertical-align:middle;animation:blink 1s step-end infinite;margin-left:1px}
-@keyframes blink{0%,100%{opacity:1}50%{opacity:0}}
-.hero-desc{font-size:17px;color:var(--muted);max-width:560px;line-height:1.8;margin-bottom:44px}
-.hero-actions{display:flex;gap:14px;flex-wrap:wrap}
-.btn-primary{padding:12px 26px;background:var(--accent);color:#fff;border-radius:5px;text-decoration:none;font-size:14px;font-weight:500;transition:all .2s}
-.btn-primary:hover{background:#6B4EE8;transform:translateY(-1px)}
-.btn-ghost{padding:12px 26px;border:1px solid var(--border2);color:var(--muted);border-radius:5px;text-decoration:none;font-size:14px;transition:all .2s}
-.btn-ghost:hover{border-color:var(--accent);color:var(--text)}
-.hero-stats{display:flex;gap:48px;margin-top:68px;padding-top:44px;border-top:1px solid var(--border2);flex-wrap:wrap}
-.stat-num{font-size:34px;font-weight:600;color:var(--text);letter-spacing:-.02em}
-.stat-label{font-size:11px;color:var(--muted);margin-top:2px;letter-spacing:.05em;text-transform:uppercase}
+.hero{
+  position:relative;z-index:1;min-height:100vh;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  padding:120px 24px 72px;text-align:center;
+}
+.hero-stage{position:relative;width:min(400px,86vw);margin:0 auto 36px}
+.hero-ring{
+  width:100%;aspect-ratio:1;border-radius:50%;padding:6px;
+  background:conic-gradient(from 200deg,#a855f7,#ec4899,#7c3aed,#a855f7);
+  box-shadow:0 0 60px rgba(168,85,247,0.45),0 0 120px rgba(236,72,153,0.2);
+  animation:pulse-glow 4s ease-in-out infinite;
+}
+@keyframes pulse-glow{
+  0%,100%{box-shadow:0 0 50px rgba(168,85,247,0.4),0 0 100px rgba(236,72,153,0.18)}
+  50%{box-shadow:0 0 70px rgba(168,85,247,0.55),0 0 140px rgba(236,72,153,0.28)}
+}
+.hero-avatar{
+  width:100%;height:100%;border-radius:50%;overflow:hidden;
+  background:radial-gradient(circle at 40% 30%,#2a1848,#0a0614 70%);
+  border:4px solid #05020e;display:flex;align-items:center;justify-content:center;
+}
+.hero-avatar img{width:100%;height:100%;object-fit:cover}
+.hero-avatar .initials{
+  font-size:clamp(64px,16vw,96px);font-weight:700;
+  background:linear-gradient(135deg,#c084fc,#f472b6);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.speech-bubble{
+  position:absolute;top:6%;left:-10%;max-width:210px;padding:12px 16px;
+  background:rgba(20,14,40,0.92);border:1px solid var(--border);
+  border-radius:16px 16px 16px 4px;font-size:13px;font-weight:500;
+  line-height:1.45;color:#fff;backdrop-filter:blur(10px);
+  box-shadow:0 8px 32px rgba(0,0,0,0.4);animation:float-y 5s ease-in-out infinite;
+}
+@keyframes float-y{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+.stat-float{
+  position:absolute;bottom:12%;right:-12%;padding:14px 18px;
+  background:rgba(18,12,36,0.88);border:1px solid var(--border);
+  border-radius:14px;backdrop-filter:blur(12px);text-align:left;
+  box-shadow:0 8px 32px rgba(0,0,0,0.4);animation:float-y 5.5s ease-in-out infinite .6s;
+}
+.stat-float .label{font-size:9px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:4px;font-family:var(--mono)}
+.stat-float .value{font-size:26px;font-weight:700;color:var(--gold);line-height:1}
+.tech-pill{
+  position:absolute;bottom:-8px;left:50%;transform:translateX(-50%);white-space:nowrap;
+  font-family:var(--mono);font-size:11px;letter-spacing:.04em;padding:8px 16px;
+  border-radius:999px;background:rgba(12,8,24,0.95);border:1px solid var(--border);
+  color:var(--muted);box-shadow:0 4px 24px rgba(168,85,247,0.25);
+}
+.tech-pill strong{color:#e9d5ff;font-weight:500}
+.hero h1{font-size:clamp(26px,5vw,48px);font-weight:700;letter-spacing:-.03em;line-height:1.15;max-width:820px;margin:0 auto 14px}
+.hero-role{font-family:var(--mono);font-size:12px;color:var(--purple);letter-spacing:.08em;margin-bottom:12px}
+.hero-sub{font-size:clamp(14px,1.6vw,16px);color:var(--muted);max-width:560px;margin:0 auto 28px;line-height:1.7}
+.hero-actions{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.btn-primary{
+  padding:12px 26px;border-radius:999px;text-decoration:none;font-size:14px;font-weight:600;color:#fff;
+  background:linear-gradient(90deg,#9333ea,#db2777);box-shadow:0 4px 24px rgba(168,85,247,0.4);
+  transition:transform .2s,box-shadow .2s;
+}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 8px 32px rgba(236,72,153,0.45)}
+.btn-ghost{
+  padding:12px 26px;border-radius:999px;text-decoration:none;font-size:14px;font-weight:500;
+  color:var(--muted);border:1px solid var(--border2);transition:all .2s;
+}
+.btn-ghost:hover{border-color:var(--purple);color:#fff}
 
-/* SECTIONS */
-section{padding:88px 48px;max-width:1100px;margin:0 auto}
-.section-label{font-family:var(--mono);font-size:10px;color:var(--accent);letter-spacing:.16em;text-transform:uppercase;margin-bottom:12px}
-.section-title{font-size:clamp(26px,3.5vw,38px);font-weight:600;letter-spacing:-.025em;margin-bottom:14px}
-.section-sub{color:var(--muted);max-width:500px;line-height:1.75;margin-bottom:52px}
+section{position:relative;z-index:1;padding:88px 48px;max-width:1120px;margin:0 auto}
+.section-label{font-family:var(--mono);font-size:12px;color:var(--purple);letter-spacing:.1em;margin-bottom:16px}
+.section-title{font-size:clamp(28px,4vw,44px);font-weight:700;letter-spacing:-.03em;line-height:1.15;margin-bottom:16px}
+.section-sub{color:var(--muted);max-width:560px;line-height:1.75;margin-bottom:40px}
+.full-divider{border:none;border-top:1px solid var(--border2);margin:0 48px;position:relative;z-index:1}
 
 /* ABOUT */
-.about-grid{display:grid;grid-template-columns:1fr 340px;gap:64px;align-items:start}
-.about-text p{color:var(--muted);line-height:1.82;margin-bottom:16px;font-size:15px}
-.about-text p strong{color:var(--text);font-weight:500}
-.avatar-col{display:flex;flex-direction:column;gap:20px}
-.avatar{width:100%;aspect-ratio:1;border-radius:14px;background:var(--bg3);border:1px solid var(--border);overflow:hidden;display:flex;align-items:center;justify-content:center}
-.avatar img{width:100%;height:100%;object-fit:cover}
-.avatar-initials{font-size:72px;font-weight:600;font-family:var(--mono);color:var(--accent2)}
-.cert-card{background:var(--bg2);border:1px solid var(--border);border-radius:10px;padding:16px 18px}
-.cert-badge{font-family:var(--mono);font-size:10px;color:var(--accent);letter-spacing:.1em;text-transform:uppercase;margin-bottom:6px}
-.cert-name{font-size:13px;font-weight:500;color:var(--text);line-height:1.4}
-.cert-issuer{font-size:11px;color:var(--muted);margin-top:2px}
-.about-links{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
-.about-link{font-family:var(--mono);font-size:11px;padding:6px 13px;border:1px solid var(--border2);border-radius:4px;color:var(--muted);text-decoration:none;transition:all .2s;letter-spacing:.04em;display:flex;align-items:center;gap:5px}
-.about-link:hover{border-color:var(--accent);color:var(--accent2)}
+.about-grid{display:grid;grid-template-columns:1.05fr 1fr;gap:56px;align-items:start}
+.about-copy p{color:var(--muted);margin-bottom:16px;font-size:15px;line-height:1.8}
+.about-copy p strong{color:#fff;font-weight:500}
+.expertise-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:8px}
+.exp-card{
+  background:rgba(18,12,36,0.7);border:1px solid var(--border);border-radius:14px;padding:20px 18px;
+  transition:border-color .2s,transform .2s,box-shadow .2s;
+}
+.exp-card:hover{border-color:rgba(236,72,153,0.5);transform:translateY(-2px);box-shadow:0 8px 28px rgba(168,85,247,0.15)}
+.exp-card .ico{
+  width:36px;height:36px;border-radius:10px;margin-bottom:12px;
+  display:flex;align-items:center;justify-content:center;
+  background:rgba(168,85,247,0.12);border:1px solid var(--border);font-size:16px;
+}
+.exp-card h4{font-size:15px;font-weight:600;margin-bottom:6px;color:#fff}
+.exp-card p{font-size:12px;color:var(--muted);line-height:1.55;margin:0}
+
+.stats-bar{
+  display:flex;flex-wrap:wrap;gap:28px 36px;margin-top:56px;padding-top:40px;
+  border-top:1px solid var(--border2);justify-content:space-between;
+}
+.stat-item .num{font-size:clamp(24px,3.2vw,34px);font-weight:700;color:var(--gold);letter-spacing:-.02em;line-height:1}
+.stat-item .lbl{font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-top:6px;font-family:var(--mono)}
+
+/* CERTS */
+.certs-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+.cert-card{
+  background:rgba(12,8,24,0.85);border:1px solid var(--border);border-radius:14px;padding:22px 20px;
+  transition:transform .2s,box-shadow .2s;
+}
+.cert-card:hover{transform:translateY(-2px);box-shadow:0 8px 28px rgba(168,85,247,0.15)}
+.cert-badge{font-family:var(--mono);font-size:10px;color:var(--gold);letter-spacing:.12em;text-transform:uppercase;margin-bottom:8px}
+.cert-name{font-size:15px;font-weight:600;color:#fff;line-height:1.4;margin-bottom:4px}
+.cert-issuer{font-size:12px;color:var(--muted)}
 
 /* SKILLS */
-.skills-wrap{background:var(--bg2);border-radius:14px;border:1px solid var(--border2);padding:44px}
-.skill-categories{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:36px}
-.skill-cat h4{font-family:var(--mono);font-size:10px;color:var(--accent);letter-spacing:.12em;text-transform:uppercase;margin-bottom:14px}
-.skill-tags{display:flex;flex-wrap:wrap;gap:7px}
-.tag{font-family:var(--mono);font-size:11px;padding:5px 11px;background:var(--bg3);border:1px solid var(--border2);border-radius:4px;color:var(--muted);transition:all .2s;cursor:default}
-.tag:hover{border-color:var(--accent);color:var(--accent2)}
-.tag.highlight{border-color:var(--border);color:var(--accent2)}
+.skills-wrap{background:rgba(12,8,24,0.8);border:1px solid var(--border2);border-radius:18px;padding:40px}
+.skill-categories{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:32px}
+.skill-cat h4{font-family:var(--mono);font-size:10px;color:var(--purple);letter-spacing:.14em;text-transform:uppercase;margin-bottom:14px}
+.skill-tags{display:flex;flex-wrap:wrap;gap:8px}
+.tag{
+  font-family:var(--mono);font-size:11px;padding:6px 12px;background:var(--bg3);
+  border:1px solid var(--border2);border-radius:999px;color:var(--muted);transition:all .2s;
+}
+.tag:hover,.tag.highlight{border-color:var(--border);color:#e9d5ff}
 
 /* EXPERIENCE */
 .exp-item{display:grid;grid-template-columns:180px 1fr;gap:28px;padding:36px 0;border-bottom:1px solid var(--border2)}
 .exp-item:last-child{border-bottom:none}
-.exp-period{font-family:var(--mono);font-size:11px;color:var(--accent);letter-spacing:.06em;margin-bottom:5px}
-.exp-company{font-size:12px;color:var(--muted)}
-.exp-role{font-size:18px;font-weight:500;color:var(--text);margin-bottom:10px;letter-spacing:-.01em}
+.exp-period{font-family:var(--mono);font-size:11px;color:var(--gold);letter-spacing:.06em;margin-bottom:6px}
+.exp-company{font-size:13px;color:var(--muted)}
+.exp-role{font-size:20px;font-weight:600;color:#fff;margin-bottom:10px;letter-spacing:-.01em}
 .exp-desc{color:var(--muted);line-height:1.78;margin-bottom:14px;font-size:14px}
+.exp-bullets{list-style:none;margin:0 0 16px;padding:0}
+.exp-bullets li{
+  position:relative;padding-left:16px;color:var(--muted);font-size:14px;line-height:1.7;margin-bottom:8px;
+}
+.exp-bullets li::before{
+  content:'';position:absolute;left:0;top:.65em;width:6px;height:6px;border-radius:50%;
+  background:linear-gradient(90deg,#a855f7,#ec4899);
+}
 .exp-tags{display:flex;flex-wrap:wrap;gap:6px}
-.exp-tag{font-family:var(--mono);font-size:10px;padding:3px 9px;background:rgba(124,92,252,0.1);border:1px solid var(--border);border-radius:3px;color:var(--accent2)}
+.exp-tag{
+  font-family:var(--mono);font-size:10px;padding:4px 10px;
+  background:rgba(168,85,247,0.12);border:1px solid var(--border);border-radius:999px;color:#d8b4fe;
+}
 
 /* PROJECTS */
-.projects-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px}
-.project-card{background:var(--bg2);border:1px solid var(--border2);border-radius:12px;padding:26px;transition:all .22s;cursor:pointer;text-decoration:none;display:block}
-.project-card:hover{border-color:var(--accent);transform:translateY(-3px)}
-.project-card:hover .proj-arrow{transform:translate(3px,-3px)}
+.projects-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:16px}
+.project-card{
+  background:rgba(12,8,24,0.85);border:1px solid var(--border2);border-radius:16px;padding:26px;
+  text-decoration:none;display:block;transition:all .22s;
+}
+.project-card:hover{
+  border-color:rgba(236,72,153,0.45);transform:translateY(-4px);
+  box-shadow:0 12px 40px rgba(168,85,247,0.18);
+}
 .proj-header{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:14px}
-.proj-icon{width:38px;height:38px;border-radius:8px;background:rgba(124,92,252,0.1);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:17px}
-.proj-arrow{color:var(--muted);font-size:17px;transition:transform .2s}
-.proj-title{font-size:15px;font-weight:500;color:var(--text);margin-bottom:7px;letter-spacing:-.01em}
-.proj-desc{font-size:13px;color:var(--muted);line-height:1.7;margin-bottom:16px}
+.proj-icon{
+  width:40px;height:40px;border-radius:10px;background:rgba(168,85,247,0.12);
+  border:1px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:18px;
+}
+.proj-arrow{color:var(--muted);font-size:16px}
+.proj-title{font-size:17px;font-weight:600;color:#fff;margin-bottom:8px}
+.proj-desc{font-size:13px;color:var(--muted);line-height:1.7;margin-bottom:14px}
+.proj-list{list-style:none;margin:0 0 16px;padding:0}
+.proj-list li{
+  font-size:12px;color:var(--muted);padding-left:14px;position:relative;margin-bottom:6px;line-height:1.55;
+}
+.proj-list li::before{content:'→';position:absolute;left:0;color:var(--purple);font-size:11px}
 .proj-tags{display:flex;flex-wrap:wrap;gap:6px}
-.proj-tag{font-family:var(--mono);font-size:10px;padding:3px 8px;background:var(--bg3);border:1px solid var(--border2);border-radius:3px;color:var(--muted)}
+.proj-tag{
+  font-family:var(--mono);font-size:10px;padding:3px 9px;background:var(--bg3);
+  border:1px solid var(--border2);border-radius:999px;color:var(--muted);
+}
+
+/* EDUCATION */
+.edu-card{
+  background:rgba(12,8,24,0.85);border:1px solid var(--border2);border-radius:16px;padding:28px;
+  display:flex;gap:20px;align-items:flex-start;flex-wrap:wrap;
+}
+.edu-icon{
+  width:48px;height:48px;border-radius:12px;flex-shrink:0;
+  background:rgba(168,85,247,0.12);border:1px solid var(--border);
+  display:flex;align-items:center;justify-content:center;font-size:22px;
+}
+.edu-degree{font-size:18px;font-weight:600;color:#fff;margin-bottom:4px}
+.edu-school{font-size:14px;color:var(--muted)}
 
 /* CONTACT */
-.contact-wrap{background:var(--bg2);border:1px solid var(--border2);border-radius:16px;padding:64px;text-align:center}
-.contact-wrap h2{font-size:clamp(26px,4vw,46px);font-weight:600;letter-spacing:-.025em;margin-bottom:14px}
-.contact-wrap p{color:var(--muted);max-width:460px;margin:0 auto 36px;line-height:1.75}
-.contact-email{font-family:var(--mono);font-size:15px;color:var(--accent2);text-decoration:none;border-bottom:1px solid var(--border);padding-bottom:2px;transition:border-color .2s;word-break:break-all}
-.contact-email:hover{border-color:var(--accent2)}
-.social-row{display:flex;justify-content:center;gap:12px;margin-top:36px;flex-wrap:wrap}
-.social-btn{font-family:var(--mono);font-size:11px;padding:9px 20px;border:1px solid var(--border2);color:var(--muted);border-radius:5px;text-decoration:none;transition:all .2s;letter-spacing:.05em}
-.social-btn:hover{border-color:var(--accent);color:var(--accent2)}
+.contact-wrap{
+  background:linear-gradient(145deg,rgba(24,12,48,0.9),rgba(12,8,24,0.95));
+  border:1px solid var(--border);border-radius:20px;padding:64px;text-align:center;
+  box-shadow:0 0 60px rgba(168,85,247,0.12);
+}
+.contact-wrap h2{font-size:clamp(28px,4vw,46px);font-weight:700;letter-spacing:-.03em;margin-bottom:14px}
+.contact-wrap p{color:var(--muted);max-width:480px;margin:0 auto 28px;line-height:1.75}
+.contact-email{
+  font-family:var(--mono);font-size:15px;color:#e9d5ff;text-decoration:none;
+  border-bottom:1px solid var(--border);padding-bottom:2px;transition:border-color .2s;word-break:break-all;
+}
+.contact-email:hover{border-color:#f472b6}
+.social-row{display:flex;justify-content:center;gap:12px;margin-top:32px;flex-wrap:wrap}
+.social-btn{
+  font-family:var(--mono);font-size:11px;padding:10px 20px;border:1px solid var(--border2);
+  color:var(--muted);border-radius:999px;text-decoration:none;letter-spacing:.05em;transition:all .2s;
+}
+.social-btn:hover{border-color:var(--purple);color:#e9d5ff}
 
-/* FOOTER */
-footer{border-top:1px solid var(--border2);padding:28px 48px;display:flex;justify-content:space-between;align-items:center}
+footer{
+  position:relative;z-index:1;border-top:1px solid var(--border2);
+  padding:28px 48px;display:flex;justify-content:space-between;align-items:center;
+}
 footer p{font-family:var(--mono);font-size:11px;color:var(--muted)}
-
-.full-divider{border:none;border-top:1px solid var(--border2);margin:0 48px}
-
-/* ANIMATIONS */
-.fade-up{opacity:0;transform:translateY(20px);transition:opacity .55s ease,transform .55s ease}
+.fade-up{opacity:0;transform:translateY(22px);transition:opacity .6s ease,transform .6s ease}
 .fade-up.visible{opacity:1;transform:none}
 
-/* RESPONSIVE */
-@media(max-width:800px){
+@media(max-width:900px){
   nav{padding:14px 20px}
   .nav-links{display:none}
-  .hero{padding:100px 20px 60px}
   section{padding:60px 20px}
-  .about-grid{grid-template-columns:1fr}
-  .avatar{max-width:180px}
-  .exp-item{grid-template-columns:1fr;gap:6px}
+  .about-grid{grid-template-columns:1fr;gap:32px}
+  .expertise-grid{grid-template-columns:1fr}
+  .exp-item{grid-template-columns:1fr;gap:8px}
+  .speech-bubble{left:0;top:0;max-width:160px;font-size:11px}
+  .stat-float{right:0;bottom:20%;padding:10px 12px}
+  .stat-float .value{font-size:20px}
   .contact-wrap{padding:36px 20px}
   footer{flex-direction:column;gap:10px;text-align:center;padding:20px}
   .full-divider{margin:0 20px}
   .skills-wrap{padding:24px}
-  .hero-stats{gap:28px}
+  .stats-bar{gap:24px;justify-content:flex-start}
 }
 </style>
 </head>
 <body>
+<div class="bg-glow" aria-hidden="true"></div>
+<div class="bg-grid" aria-hidden="true"></div>
 
 <nav>
-  <span class="nav-logo">PS /</span>
+  <a href="#home" class="nav-logo">Pavithra Sankar<span>.dev</span></a>
   <div class="nav-links">
+    <a href="#home">Home</a>
     <a href="#about">About</a>
     <a href="#skills">Skills</a>
     <a href="#experience">Experience</a>
     <a href="#projects">Projects</a>
     <a href="#contact">Contact</a>
   </div>
-  <a href="mailto:sankarpavithra2903@gmail.com" class="nav-cta">Get in touch</a>
+  <a href="mailto:sankarpavithra2903@gmail.com" class="nav-cta">LET'S TALK</a>
 </nav>
 
 <!-- HERO -->
-<div class="hero">
-  <div class="hero-eyebrow">Senior Data Engineer · 1Cloudhub</div>
-  <h1>Pavithra<br/><span>Sankar</span></h1>
-  <div class="terminal-line">
-    <span id="typed"></span><span class="cursor"></span>
+<header class="hero" id="home">
+  <div class="hero-stage">
+    <div class="speech-bubble">I design scalable cloud-native ETL &amp; data platforms that ship</div>
+    <div class="hero-ring">
+      <div class="hero-avatar">
+        <img src="https://avatars.githubusercontent.com/u/215844092?v=4" alt="Pavithra Sankar"
+          onerror="this.style.display='none';this.nextElementSibling.style.display='block'"/>
+        <span class="initials" style="display:none">PS</span>
+      </div>
+    </div>
+    <div class="stat-float">
+      <div class="label">AWS certifications</div>
+      <div class="value">2×</div>
+    </div>
+    <div class="tech-pill">⚡ <strong>AWS · NiFi · PySpark · Python</strong></div>
   </div>
-  <p class="hero-desc">
-    Building production-grade data pipelines, GenAI applications, and cloud infrastructure at 1Cloudhub — turning complex data into actionable insight for enterprise clients.
+  <p class="hero-role">SENIOR DATA ENGINEER L3 · 1CLOUDHUB</p>
+  <h1>ETL, <span class="grad-text">Cloud &amp; Data Platforms</span> — production-ready.</h1>
+  <p class="hero-sub">
+    4+ years building secure, high-performance data engineering solutions on AWS — enabling analytics, BI, and ML workloads for enterprise clients.
   </p>
   <div class="hero-actions">
     <a href="#projects" class="btn-primary">View my work</a>
     <a href="#contact" class="btn-ghost">Get in touch</a>
   </div>
-  <div class="hero-stats">
-    <div>
-      <div class="stat-num">5+</div>
-      <div class="stat-label">Years experience</div>
-    </div>
-    <div>
-      <div class="stat-num">AWS</div>
-      <div class="stat-label">Certified</div>
-    </div>
-    <div>
-      <div class="stat-num">1CH</div>
-      <div class="stat-label">1Cloudhub</div>
-    </div>
-    <div>
-      <div class="stat-num">Gen<span style="color:var(--accent2)">AI</span></div>
-      <div class="stat-label">Practitioner</div>
-    </div>
-  </div>
-</div>
+</header>
 
 <hr class="full-divider"/>
 
 <!-- ABOUT -->
 <section id="about">
-  <div class="section-label">About me</div>
+  <div class="section-label">/01 — ABOUT</div>
   <div class="about-grid fade-up">
-    <div class="about-text">
-      <div class="section-title">Data engineer.<br/>AI builder.</div>
-      <p>I'm <strong>Pavithra Sankar</strong>, a Senior Data Engineer at <strong>1Cloudhub</strong> with 5+ years of experience designing and delivering scalable data solutions for enterprise clients across industries.</p>
-      <p>My core focus is building <strong>end-to-end data platforms</strong> — from cloud infrastructure and ETL pipelines to real-time streaming and automated reporting. Recently, I've been working at the intersection of <strong>data engineering and GenAI</strong>, building LLM-powered tools and intelligent automation on top of data systems.</p>
-      <p>I'm an <strong>AWS Certified Data Engineer Associate</strong> and work daily across Python, Spark, Airflow, FastAPI, and the AWS ecosystem. I care about systems that are not just functional, but maintainable, observable, and cost-efficient in production.</p>
-      <div class="about-links">
-        <a href="https://www.linkedin.com/in/pavithra-sankar-1240121a3/" class="about-link" target="_blank">
-          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
-          LinkedIn
-        </a>
-        <a href="https://github.com/Pavithra-Sankar2903/" class="about-link" target="_blank">
-          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
-          GitHub
-        </a>
-        <a href="mailto:sankarpavithra2903@gmail.com" class="about-link">
-          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
-          Email
-        </a>
+    <div>
+      <h2 class="section-title">A data engineer who <span class="grad-text">builds</span>, a builder who <span class="grad-text">ships.</span></h2>
+    </div>
+    <div class="about-copy">
+      <p>
+        I'm <strong>Pavithra Sankar</strong>, a <strong>Senior Data Engineer L3</strong> at <strong>1CloudHub</strong> with 4+ years of experience designing cloud-native data platforms, ETL pipelines, and serverless applications on AWS.
+      </p>
+      <p>
+        I develop, migrate, and modernize enterprise ETL across AWS and hybrid environments using <strong>Apache NiFi</strong>, <strong>Python</strong>, <strong>PySpark</strong>, and AWS services — from Trainee to Senior L3 through continuous delivery and technical excellence.
+      </p>
+      <p>
+        Dual AWS certified — <strong>Data Engineer Associate</strong> and <strong>Data Analytics Specialty</strong>. Passionate about distributed systems, cloud modernization, and AI-enabled development.
+      </p>
+      <div class="expertise-grid">
+        <div class="exp-card">
+          <div class="ico">☁️</div>
+          <h4>Cloud &amp; AWS</h4>
+          <p>Lambda, S3, API Gateway, Step Functions, EKS, RDS, EC2, ECR, IAM, CloudWatch.</p>
+        </div>
+        <div class="exp-card">
+          <div class="ico">📊</div>
+          <h4>Data Engineering</h4>
+          <p>ETL development &amp; migration, data modeling, validation, warehousing, and quality.</p>
+        </div>
+        <div class="exp-card">
+          <div class="ico">💻</div>
+          <h4>Programming</h4>
+          <p>Python, PySpark, SQL — pipelines, APIs, and distributed transformations.</p>
+        </div>
+        <div class="exp-card">
+          <div class="ico">🛠</div>
+          <h4>DevOps &amp; Tools</h4>
+          <p>Apache NiFi, Jenkins, Git, Docker, Kubernetes, Cursor AI.</p>
+        </div>
       </div>
     </div>
-    <div class="avatar-col">
-      <div class="avatar">
-        <img src="https://avatars.githubusercontent.com/u/215844092?v=4" alt="Pavithra Sankar" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"/>
-        <span class="avatar-initials" style="display:none">PS</span>
-      </div>
-      <div class="cert-card">
-        <div class="cert-badge">AWS Certified</div>
-        <div class="cert-name">AWS Data Engineer Associate</div>
-        <div class="cert-issuer">Amazon Web Services</div>
-      </div>
+  </div>
+
+  <div class="stats-bar fade-up">
+    <div class="stat-item">
+      <div class="num">4+</div>
+      <div class="lbl">Years experience</div>
+    </div>
+    <div class="stat-item">
+      <div class="num">L3</div>
+      <div class="lbl">Senior Data Engineer</div>
+    </div>
+    <div class="stat-item">
+      <div class="num">2×</div>
+      <div class="lbl">AWS certifications</div>
+    </div>
+    <div class="stat-item">
+      <div class="num">ETL</div>
+      <div class="lbl">NiFi &amp; AWS pipelines</div>
+    </div>
+    <div class="stat-item">
+      <div class="num">EKS</div>
+      <div class="lbl">K8s modernization</div>
+    </div>
+  </div>
+</section>
+
+<hr class="full-divider"/>
+
+<!-- CERTIFICATIONS -->
+<section id="certs">
+  <div class="section-label">/02 — CERTIFICATIONS</div>
+  <h2 class="section-title fade-up">Credentials that back the work</h2>
+  <div class="certs-grid fade-up">
+    <div class="cert-card">
+      <div class="cert-badge">Amazon Web Services</div>
+      <div class="cert-name">AWS Certified Data Engineer — Associate</div>
+      <div class="cert-issuer">Validates building &amp; operating data pipelines on AWS</div>
+    </div>
+    <div class="cert-card">
+      <div class="cert-badge">Amazon Web Services</div>
+      <div class="cert-name">AWS Certified Data Analytics — Specialty</div>
+      <div class="cert-issuer">Analytics architecture &amp; data lake expertise</div>
+    </div>
+    <div class="cert-card">
+      <div class="cert-badge">Oracle</div>
+      <div class="cert-name">OCI Data Management Foundations Associate</div>
+      <div class="cert-issuer">Oracle Cloud Infrastructure data foundations</div>
     </div>
   </div>
 </section>
@@ -237,61 +442,60 @@ footer p{font-family:var(--mono);font-size:11px;color:var(--muted)}
 
 <!-- SKILLS -->
 <section id="skills">
-  <div class="section-label">Tech stack</div>
-  <div class="section-title fade-up">Tools I work with daily</div>
+  <div class="section-label">/03 — TECH STACK</div>
+  <h2 class="section-title fade-up">Tools I work with daily</h2>
+  <p class="section-sub fade-up">Cloud data engineering, ETL modernization, serverless backends, and CI/CD for enterprise platforms.</p>
   <div class="skills-wrap fade-up">
     <div class="skill-categories">
       <div class="skill-cat">
         <h4>Data engineering</h4>
         <div class="skill-tags">
-          <span class="tag highlight">Apache Spark</span>
-          <span class="tag highlight">Apache Kafka</span>
-          <span class="tag highlight">Apache Airflow</span>
-          <span class="tag">dbt</span>
-          <span class="tag">Delta Lake</span>
-          <span class="tag">Databricks</span>
-          <span class="tag">Glue</span>
-          <span class="tag">DynamoDB</span>
+          <span class="tag highlight">ETL Development</span>
+          <span class="tag highlight">ETL Migration</span>
+          <span class="tag highlight">Apache NiFi</span>
+          <span class="tag">Data Modeling</span>
+          <span class="tag">Data Validation</span>
+          <span class="tag">Data Warehousing</span>
+          <span class="tag">Data Quality</span>
+          <span class="tag">Workflow Automation</span>
         </div>
       </div>
       <div class="skill-cat">
-        <h4>Cloud & infra</h4>
+        <h4>Cloud &amp; AWS</h4>
         <div class="skill-tags">
-          <span class="tag highlight">AWS</span>
-          <span class="tag">S3</span>
-          <span class="tag">Lambda</span>
-          <span class="tag">EC2</span>
-          <span class="tag">SNS / SES</span>
+          <span class="tag highlight">AWS Lambda</span>
+          <span class="tag highlight">Amazon S3</span>
+          <span class="tag highlight">API Gateway</span>
           <span class="tag">Step Functions</span>
-          <span class="tag">RDS</span>
-          <span class="tag">Redshift</span>
+          <span class="tag">Amazon RDS</span>
+          <span class="tag">Amazon EKS</span>
+          <span class="tag">EC2</span>
+          <span class="tag">ECR</span>
+          <span class="tag">IAM</span>
           <span class="tag">CloudWatch</span>
         </div>
       </div>
       <div class="skill-cat">
-        <h4>Languages & APIs</h4>
+        <h4>Languages &amp; databases</h4>
         <div class="skill-tags">
           <span class="tag highlight">Python</span>
+          <span class="tag highlight">PySpark</span>
           <span class="tag highlight">SQL</span>
-          <span class="tag highlight">FastAPI</span>
-          <span class="tag">Pydantic</span>
-          <span class="tag">PySpark</span>
-          <span class="tag">Pandas</span>
-          <span class="tag">Boto3</span>
-          <span class="tag">psycopg2</span>
+          <span class="tag highlight">PostgreSQL</span>
+          <span class="tag">DynamoDB</span>
         </div>
       </div>
       <div class="skill-cat">
-        <h4>AI & GenAI</h4>
+        <h4>DevOps &amp; BI</h4>
         <div class="skill-tags">
-          <span class="tag highlight">LLMs</span>
-          <span class="tag">LangChain</span>
-          <span class="tag">RAG</span>
-          <span class="tag">Embeddings</span>
-          <span class="tag">OpenAI API</span>
-          <span class="tag">Ollama</span>
-          <span class="tag">Vector DBs</span>
-          <span class="tag">Prompt Eng.</span>
+          <span class="tag highlight">Jenkins</span>
+          <span class="tag">Git</span>
+          <span class="tag">Docker</span>
+          <span class="tag">Kubernetes</span>
+          <span class="tag">Cursor AI</span>
+          <span class="tag">Reporting</span>
+          <span class="tag">Analytics</span>
+          <span class="tag">Dashboards</span>
         </div>
       </div>
     </div>
@@ -302,34 +506,38 @@ footer p{font-family:var(--mono);font-size:11px;color:var(--muted)}
 
 <!-- EXPERIENCE -->
 <section id="experience">
-  <div class="section-label">Experience</div>
-  <div class="section-title fade-up">Where I've worked</div>
+  <div class="section-label">/04 — EXPERIENCE</div>
+  <h2 class="section-title fade-up">Where I've worked</h2>
   <div class="fade-up">
-
     <div class="exp-item">
       <div>
-        <div class="exp-period">2020 — Present</div>
-        <div class="exp-company">1Cloudhub</div>
+        <div class="exp-period">Apr 2025 — Present</div>
+        <div class="exp-company">1CloudHub · Chennai</div>
       </div>
       <div>
-        <div class="exp-role">Senior Data Engineer</div>
+        <div class="exp-role">Senior Data Engineer L3</div>
         <div class="exp-desc">
-          Core member of 1Cloudhub's data engineering practice, delivering cloud-native data platforms and automation solutions for enterprise clients. Architected and built production ETL pipelines, real-time data processing systems, and reporting automation on AWS. Recently leading GenAI integration work — embedding LLMs into client data workflows to enable intelligent automation and natural-language data access.
+          Promoted to Senior Data Engineer L3 for technical excellence and consistent delivery of enterprise cloud and data solutions. Design, migrate, and operate ETL pipelines and serverless applications across AWS and hybrid environments.
         </div>
+        <ul class="exp-bullets">
+          <li>Designed, developed, and migrated ETL pipelines for customer projects on AWS and hybrid stacks</li>
+          <li>Monitored production ETL for internal products — data quality, reliability, and issue resolution</li>
+          <li>Built serverless apps with Lambda, API Gateway, S3, and Step Functions; REST APIs in Python</li>
+          <li>Designed data models and optimized PostgreSQL; developed Python &amp; PySpark transformations</li>
+          <li>Integrated Jenkins CI/CD; supported production deployments, troubleshooting, and performance tuning</li>
+        </ul>
         <div class="exp-tags">
           <span class="exp-tag">AWS</span>
           <span class="exp-tag">Python</span>
-          <span class="exp-tag">Spark</span>
-          <span class="exp-tag">Airflow</span>
-          <span class="exp-tag">FastAPI</span>
-          <span class="exp-tag">DynamoDB</span>
+          <span class="exp-tag">PySpark</span>
+          <span class="exp-tag">Apache NiFi</span>
+          <span class="exp-tag">PostgreSQL</span>
           <span class="exp-tag">Lambda</span>
-          <span class="exp-tag">SNS / SES</span>
-          <span class="exp-tag">GenAI</span>
+          <span class="exp-tag">Jenkins</span>
+          <span class="exp-tag">EKS</span>
         </div>
       </div>
     </div>
-
   </div>
 </section>
 
@@ -337,103 +545,74 @@ footer p{font-family:var(--mono);font-size:11px;color:var(--muted)}
 
 <!-- PROJECTS -->
 <section id="projects">
-  <div class="section-label">Projects</div>
-  <div class="section-title fade-up">Things I've built</div>
+  <div class="section-label">/05 — PROJECTS</div>
+  <h2 class="section-title fade-up">Things I've built</h2>
+  <p class="section-sub fade-up">Enterprise platforms spanning federated learning backends and large-scale ETL modernization on AWS.</p>
   <div class="projects-grid fade-up">
 
-    <a href="https://github.com/Pavithra-Sankar2903/Danone-modelregistry" target="_blank" class="project-card">
+    <article class="project-card">
       <div class="proj-header">
-        <div class="proj-icon">🗂️</div>
+        <div class="proj-icon">🧠</div>
         <span class="proj-arrow">↗</span>
       </div>
-      <div class="proj-title">Danone model registry</div>
-      <div class="proj-desc">ML model registry and metadata management system built for Danone. Tracks model versions, lineage, and deployment status across the ML lifecycle on AWS.</div>
-      <div class="proj-tags">
-        <span class="proj-tag">Python</span>
-        <span class="proj-tag">AWS</span>
-        <span class="proj-tag">ML Ops</span>
-        <span class="proj-tag">DynamoDB</span>
-      </div>
-    </a>
-
-    <a href="#" class="project-card">
-      <div class="proj-header">
-        <div class="proj-icon">⚡</div>
-        <span class="proj-arrow">↗</span>
-      </div>
-      <div class="proj-title">Costimize — cloud cost automation</div>
-      <div class="proj-desc">Automated utilisation data extraction from customer AWS accounts. Lambda-driven pipeline scanning DynamoDB execution queues, updating status, and sending formatted daily reports via SNS and SES.</div>
+      <div class="proj-title">Federated Learning Platform</div>
+      <div class="proj-desc">Cloud-native platform enabling distributed model training with secure region-wise data exploration and full backend architecture on AWS.</div>
+      <ul class="proj-list">
+        <li>End-to-end backend architecture &amp; REST APIs for model deploy / train workflows</li>
+        <li>PostgreSQL schemas for model metadata &amp; training configs; S3 for datasets &amp; artifacts</li>
+        <li>PySpark preprocessing; Jenkins CI/CD; ECR; Cursor AI for velocity</li>
+      </ul>
       <div class="proj-tags">
         <span class="proj-tag">AWS Lambda</span>
-        <span class="proj-tag">DynamoDB</span>
-        <span class="proj-tag">SNS</span>
-        <span class="proj-tag">SES</span>
+        <span class="proj-tag">API Gateway</span>
         <span class="proj-tag">Python</span>
-      </div>
-    </a>
-
-    <a href="#" class="project-card">
-      <div class="proj-header">
-        <div class="proj-icon">📧</div>
-        <span class="proj-arrow">↗</span>
-      </div>
-      <div class="proj-title">Email microservice — outside VPC</div>
-      <div class="proj-desc">Extracted SES email sending into a standalone Lambda outside the VPC to avoid NAT gateway timeouts. Main pipeline invokes it asynchronously via Lambda invoke — zero request timeout risk.</div>
-      <div class="proj-tags">
-        <span class="proj-tag">AWS Lambda</span>
-        <span class="proj-tag">SES</span>
-        <span class="proj-tag">Python</span>
-        <span class="proj-tag">Boto3</span>
-      </div>
-    </a>
-
-    <a href="#" class="project-card">
-      <div class="proj-header">
-        <div class="proj-icon">🤖</div>
-        <span class="proj-arrow">↗</span>
-      </div>
-      <div class="proj-title">GenAI data assistant (RAG)</div>
-      <div class="proj-desc">Built a RAG-powered chatbot that answers natural-language questions over internal data using LLMs, vector embeddings, and a FastAPI backend — making data accessible without SQL.</div>
-      <div class="proj-tags">
-        <span class="proj-tag">LangChain</span>
-        <span class="proj-tag">FastAPI</span>
-        <span class="proj-tag">Embeddings</span>
-        <span class="proj-tag">Ollama</span>
-        <span class="proj-tag">Python</span>
-      </div>
-    </a>
-
-    <a href="#" class="project-card">
-      <div class="proj-header">
-        <div class="proj-icon">☁️</div>
-        <span class="proj-arrow">↗</span>
-      </div>
-      <div class="proj-title">Cloud data pipeline platform</div>
-      <div class="proj-desc">End-to-end ETL platform ingesting data from multiple sources into AWS S3 and Redshift. Orchestrated with Airflow, transformation layer in dbt, monitored via CloudWatch dashboards.</div>
-      <div class="proj-tags">
-        <span class="proj-tag">AWS</span>
-        <span class="proj-tag">Airflow</span>
-        <span class="proj-tag">dbt</span>
-        <span class="proj-tag">Redshift</span>
+        <span class="proj-tag">PySpark</span>
+        <span class="proj-tag">PostgreSQL</span>
+        <span class="proj-tag">Amplify</span>
+        <span class="proj-tag">Jenkins</span>
+        <span class="proj-tag">ECR</span>
         <span class="proj-tag">S3</span>
       </div>
-    </a>
+    </article>
 
-    <a href="#" class="project-card">
+    <article class="project-card">
       <div class="proj-header">
-        <div class="proj-icon">🔌</div>
+        <div class="proj-icon">🌐</div>
         <span class="proj-arrow">↗</span>
       </div>
-      <div class="proj-title">Internal data API — FastAPI</div>
-      <div class="proj-desc">FastAPI microservice exposing curated datasets with Pydantic-validated schemas, async PostgreSQL via psycopg2, JWT auth, and auto-generated Swagger docs. Deployed on AWS EC2 behind ALB.</div>
+      <div class="proj-title">Globe Data Platform Modernization</div>
+      <div class="proj-desc">Migrated Apache NiFi ETL from 1.28 to 2.5 and validated production workflows on Amazon EKS with Kubernetes-native deployment.</div>
+      <ul class="proj-list">
+        <li>Refactored pipelines for NiFi 2.5; Parameter Contexts, Controller Services, Process Groups</li>
+        <li>Deployed &amp; validated on Amazon EKS with DevOps collaboration</li>
+        <li>Production monitoring, troubleshooting, and migration documentation standards</li>
+      </ul>
       <div class="proj-tags">
-        <span class="proj-tag">FastAPI</span>
-        <span class="proj-tag">Pydantic</span>
+        <span class="proj-tag">Apache NiFi 2.5</span>
+        <span class="proj-tag">Amazon EKS</span>
+        <span class="proj-tag">Kubernetes</span>
+        <span class="proj-tag">Python</span>
         <span class="proj-tag">PostgreSQL</span>
-        <span class="proj-tag">AWS EC2</span>
+        <span class="proj-tag">Jenkins</span>
+        <span class="proj-tag">AWS</span>
       </div>
-    </a>
+    </article>
 
+  </div>
+</section>
+
+<hr class="full-divider"/>
+
+<!-- EDUCATION -->
+<section id="education">
+  <div class="section-label">/06 — EDUCATION</div>
+  <h2 class="section-title fade-up">Academic foundation</h2>
+  <div class="edu-card fade-up">
+    <div class="edu-icon">🎓</div>
+    <div>
+      <div class="edu-degree">Bachelor of Engineering — Computer Science &amp; Engineering</div>
+      <div class="edu-school">SMK Fomra Institute of Technology · Anna University · Chennai</div>
+    </div>
   </div>
 </section>
 
@@ -442,52 +621,28 @@ footer p{font-family:var(--mono);font-size:11px;color:var(--muted)}
 <!-- CONTACT -->
 <section id="contact">
   <div class="contact-wrap fade-up">
-    <div class="section-label" style="text-align:center;margin-bottom:14px">Contact</div>
-    <h2>Let's work together</h2>
-    <p>Open to interesting data engineering challenges, GenAI projects, and conversations about building better data systems. Always happy to connect.</p>
+    <div class="section-label" style="text-align:center;margin-bottom:14px">/07 — CONTACT</div>
+    <h2>Let's build something <span class="grad-text">great</span></h2>
+    <p>Open to Senior Data Engineer, AWS / Cloud Data Engineer, and platform roles — always happy to connect on impactful data work.</p>
     <a href="mailto:sankarpavithra2903@gmail.com" class="contact-email">sankarpavithra2903@gmail.com</a>
     <div class="social-row">
-      <a href="https://www.linkedin.com/in/pavithra-sankar-1240121a3/" class="social-btn" target="_blank">LinkedIn ↗</a>
-      <a href="https://github.com/Pavithra-Sankar2903/" class="social-btn" target="_blank">GitHub ↗</a>
+      <a href="https://www.linkedin.com/in/pavithra-sankar-1240121a3/" class="social-btn" target="_blank" rel="noopener">LinkedIn ↗</a>
+      <a href="https://github.com/Pavithra-Sankar2903/" class="social-btn" target="_blank" rel="noopener">GitHub ↗</a>
       <a href="mailto:sankarpavithra2903@gmail.com" class="social-btn">Email ↗</a>
     </div>
   </div>
 </section>
 
 <footer>
-  <p>© 2025 Pavithra Sankar</p>
-  <p>Senior Data Engineer · 1Cloudhub · Chennai, India</p>
+  <p>© 2026 Pavithra Sankar</p>
+  <p>Senior Data Engineer L3 · 1CloudHub · Chennai, India</p>
 </footer>
 
 <script>
-const phrases = [
-  '> Building data pipelines on AWS...',
-  '> Processing streams with Spark...',
-  '> Wiring up LLMs with LangChain...',
-  '> Shipping FastAPI microservices...',
-  '> Orchestrating workflows with Airflow...',
-  '> Querying petabytes with SQL...',
-  '> Automating reporting with Lambda + SES...',
-];
-let pi=0,ci=0,deleting=false;
-const el=document.getElementById('typed');
-function type(){
-  const phrase=phrases[pi];
-  if(!deleting){
-    el.textContent=phrase.slice(0,++ci);
-    if(ci===phrase.length){deleting=true;setTimeout(type,2000);return;}
-  } else {
-    el.textContent=phrase.slice(0,--ci);
-    if(ci===0){deleting=false;pi=(pi+1)%phrases.length;setTimeout(type,320);return;}
-  }
-  setTimeout(type,deleting?28:48);
-}
-type();
-
-const obs=new IntersectionObserver(entries=>{
-  entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('visible');});
-},{threshold:0.1});
-document.querySelectorAll('.fade-up').forEach(el=>obs.observe(el));
+const obs = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+}, { threshold: 0.12 });
+document.querySelectorAll('.fade-up').forEach(el => obs.observe(el));
 </script>
 </body>
 </html>
